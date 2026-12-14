@@ -359,7 +359,7 @@ body:has(#story.on) .foot-bottom{border-top-color:oklch(100% 0 0/.15)}
 .empty{padding-left:0}
 
 /* goals: toolbar and note hidden */
-#goals .tools,#goals #gnote{display:none}
+#goals .tools,#goals #gnote,#goals .gact{display:none}
 
 /* research and sources */
 .src{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--ink)}
