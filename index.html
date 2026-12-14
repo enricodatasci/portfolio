@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal portfolio</title>
+<meta name="claude:search" content="A personal portfolio website with Home, Work, Story and Goals tabs. Work lists roles and filterable projects, Story shows who I am and a horizontal life timeline with photos, and Goals is a board of Now, Next, Later and Done columns. Clean warm layout with serif headings, like an editorial designer's portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@300;400;500&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" id="brand">Portfolio</a>
+  <nav class="scroll" aria-label="Main">
+    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Work</a>
+    <a href="#story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Story</a>
+    <a href="#goals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Goals</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <div class="view" id="home">
+    <section class="band hero">
+      <div class="intro">
+        <p class="loc" id="loc"></p>
+        <h1 id="name">Portfolio</h1>
+        <div class="lead" id="headline"></div>
+        <div class="cta">
+          <a class="ghost" id="resume" href="#" hidden>Resume</a>
+          <span id="links"></span>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="frame"></div>
+        <div class="photo"><img src="photos/enrico.jpg" alt="Portrait of Enrico Ong"></div>
+      </figure>
+    </section>
+
+    <section class="band feat-band">
+      <div class="feat-head">
+        <h2>Featured work</h2>
+        <div class="feat-ctrl">
+          <button id="featPrev" type="button" aria-label="Previous">&#8249;</button>
+          <button id="featNext" type="button" aria-label="Next">&#8250;</button>
+        </div>
+      </div>
+      <div class="feat-track" id="featGrid"></div>
+    </section>
+
+    <section class="band tint">
+      <h2>Roles I'm pursuing</h2>
+      <div class="grid3" id="rolesGrid"></div>
+    </section>
+  </div>
+
+  <!-- WORK -->
+  <div class="view" id="work">
+    <section class="band">
+      <h2>Experience</h2>
+      <ol class="exp" id="expList"></ol>
+    </section>
+
+    <section class="band tint">
+      <h2>Projects</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by tag"></div>
+      <div class="grid2" id="projGrid"></div>
+    </section>
+
+    <section class="band">
+      <h2>Timeline</h2>
+      <div class="mwrap">
+        <label class="mlabel" for="mSlide">Drag to move along the timeline</label>
+        <input type="range" id="mSlide" min="0" max="0" value="0">
+        <div class="mscroll" id="mscroll">
+          <svg id="metro" role="img" aria-label="Life timeline drawn as a metro line"></svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- STORY -->
+  <div class="view" id="story">
+    <section class="band story-hero">
+      <div class="story-grid">
+        <h2 class="story-headline">I seek out problems I don't fully understand yet.</h2>
+        <div class="story-text">
+          <p class="story-label">Who I am</p>
+          <div id="aboutText"></div>
+          <h3>Toolkit</h3>
+          <ul class="chips" id="skills"></ul>
+        </div>
+        <figure class="story-photo"><img src="photos/story-lake.jpg" alt="Enrico hiking above a turquoise mountain lake"></figure>
+      </div>
+    </section>
+
+    <section class="band tint">
+      <div class="hhead">
+        <h2>Year by year</h2>
+        <div class="hctrl">
+          <button class="ghost" id="hPrev" type="button" aria-label="Scroll timeline earlier">← Earlier</button>
+          <button class="ghost" id="hNext" type="button" aria-label="Scroll timeline to older events">Older →</button>
+        </div>
+      </div>
+      <div class="htrack" id="htrack" tabindex="0" aria-label="Life timeline. Scroll sideways or use arrow keys.">
+        <ol id="hline"></ol>
+      </div>
+      <p class="note">Scroll sideways, or use the arrow keys when the timeline is focused. Photos go in a photos folder; see data.js.</p>
+    </section>
+  </div>
+
+  <!-- GOALS -->
+  <div class="view" id="goals">
+    <section class="band">
+      <div class="ghead">
+        <div>
+          <h2>Next goals</h2>
+          <p class="sub" id="gsum"></p>
+        </div>
+        <div class="tools">
+          <button class="btn" id="addGoal" type="button">Add goal</button>
+          <button class="ghost" id="undo" type="button" hidden>Undo</button>
+          <button class="ghost" id="copy" type="button">Copy goals as JSON</button>
+          <button class="ghost" id="reset" type="button">Reset to data.js</button>
+        </div>
+      </div>
+      <p class="note" id="gnote">Changes are saved in this browser. To make them permanent, copy the JSON into the goals list in data.js.</p>
+      <div class="board" id="board"></div>
+    </section>
+
+    <section class="band">
+      <h2>Research &amp; Sources</h2>
+      <p class="note">Sources I used for projects, certification study and research. Add them in the sources list in data.js.</p>
+      <ol class="src" id="srcList"></ol>
+    </section>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="foot-main">
+    <div>
+      <p class="foot-name" id="footName"></p>
+      <p class="foot-tag" id="footTag"></p>
+    </div>
+    <div class="foot-links" id="footLinks"></div>
+  </div>
+  <div class="foot-bottom">
+    <span id="footCopy"></span>
+    <a href="#home">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<dialog id="featDlg" class="feat-dlg">
+  <button id="featX" class="feat-x" type="button" aria-label="Close">&times;</button>
+  <div id="featDlgBody"></div>
+</dialog>
+<dialog id="dlg">
+  <form id="gform" method="dialog">
+    <h3 id="dlgTitle">Add goal</h3>
+    <label for="gTitle">Goal</label>
+    <input id="gTitle" required maxlength="120">
+    <label for="gWhy">Why it matters</label>
+    <textarea id="gWhy" rows="2" maxlength="300"></textarea>
+    <div class="row2">
+      <div>
+        <label for="gHorizon">When</label>
+        <select id="gHorizon">
+          <option value="now">Now</option>
+          <option value="next">Next</option>
+          <option value="later">Later</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+      <div>
+        <label for="gDue">Target date</label>
+        <input id="gDue" type="date">
+      </div>
+    </div>
+    <label for="gSteps">Steps, one per line (start a line with x to mark it done)</label>
+    <textarea id="gSteps" rows="5"></textarea>
+    <div class="dlgbar">
+      <button class="ghost danger" id="gDelete" type="button">Delete</button>
+      <span></span>
+      <button class="ghost" id="gCancel" type="button">Cancel</button>
+      <button class="btn" id="gSave" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var L = document.getElementById('srcList');
+  var S = (window.PORTFOLIO && PORTFOLIO.sources) || [];
+  if (!S.length) { L.innerHTML = '<li class="src-empty">No sources added yet.</li>'; return; }
+  function t(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  L.innerHTML = S.map(function(s){
+    var title = s.url ? '<a href="' + t(s.url) + '" target="_blank" rel="noopener">' + t(s.title) + '</a>' : t(s.title);
+    return '<li><span class="src-use">' + t(s.use) + '</span><span class="src-title">' + title + '</span>' + (s.note ? '<span class="src-note">' + t(s.note) + '</span>' : '') + '</li>';
+  }).join('');
+})();
+</script>
+<script>
+(function(){
+  var L = document.getElementById('hline');
+  if (!L || !window.PORTFOLIO || !PORTFOLIO.years) return;
+  var now = new Date().getFullYear();
+  var COL = ['#4285F4', '#EA4335', '#FBBC05', '#34A853'];
+  function t(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var rows = PORTFOLIO.years.filter(function(y){ return +String(y.year).slice(0,4) <= now; });
+  L.innerHTML = rows.map(function(y, i){
+    return '<li class="hitem" style="--c:' + COL[i % 4] + '"><span class="dt">' + t(y.year) + '</span><ul class="yr-items">' +
+      y.items.map(function(x){ return '<li>' + t(x) + '</li>'; }).join('') + '</ul></li>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
